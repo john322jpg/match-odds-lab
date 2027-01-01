@@ -70,6 +70,7 @@ button{cursor:pointer;text-align:left}.two{display:grid;grid-template-columns:1f
 <div id="out" aria-live="polite"></div><h2>Upcoming fixtures</h2><div id="fx"></div><p id="note"></p></main>
 <script>const D=__D__,S=__S__,$=i=>document.getElementById(i);
 const opt=(e,a)=>e.replaceChildren(...a.map(x=>new Option(x)));
+const l=$('l'),h=$('h'),a=$('a'),rec=$('rec'),note=$('note');
 rec.textContent=`Tested on ${S.n} past matches, the top pick was right ${S.hit}% of the time. Always picking the home side would have scored ${S.home}%.`;
 const pois=(k,u)=>{let p=Math.exp(-u);for(let i=1;i<=k;i++)p*=u/i;return p};
 function show(){const L=D[l.value],x=h.value,y=a.value,o=$('out');if(x===y){o.textContent='Choose two different teams.';return}
@@ -81,5 +82,5 @@ function league(){const L=D[l.value],T=Object.keys(L.t);opt(h,T);opt(a,T);a.sele
 $('fx').replaceChildren(...L.fx.map(f=>{const b=document.createElement('button');b.textContent=`${f[0]}: ${f[1]} v ${f[2]}`;b.onclick=()=>{h.value=f[1];a.value=f[2];show();$('out').scrollIntoView()};return b}));
 if(!L.fx.length)$('fx').textContent='No upcoming fixtures in this data. Choose two teams above.';
 note.textContent=`Results up to ${L.last}${L.season?'':' (current season not available, so the team list is out of date)'}. Data: football-data.co.uk. The model uses goals only, not injuries, line-ups or transfers, and is rebuilt once a day. Don’t bet money you can’t afford to lose.`;show()}
-const l=$('l'),h=$('h'),a=$('a'),rec=$('rec'),note=$('note');opt(l,Object.keys(D));l.onchange=league;h.onchange=a.onchange=show;league();</script></body></html>'''
+opt(l,Object.keys(D));l.onchange=league;h.onchange=a.onchange=show;league();</script></body></html>'''
 open('site/index.html','w').write(HTML.replace('__D__',json.dumps(out,ensure_ascii=False)).replace('__S__',json.dumps(S)))
